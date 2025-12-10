@@ -57,7 +57,7 @@ in {
     # image location(sector): 0x40 - u-boot.bin.
     postBuildCommands = ''
       # puts the Rockchip header and SPL image first at block 64 (0x40)
-      dd if=${uboot}/u-boot.bin of=$img bs=512 count=32768 conv=notrunc
+      dd if=${uboot}/u-boot.bin of=$img bs=512 seek=64 count=32768 conv=notrunc
     '';
   };
 }
